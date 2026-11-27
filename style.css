@@ -1,0 +1,502 @@
+:root {
+  --ivory: #F7F1E6;
+  --ivory-deep: #EFE6D5;
+  --ivory-elevated: #FBF8F1;
+  --surface: #FFFDF9;
+  --forest: #214B3B;
+  --forest-dark: #163529;
+  --forest-light: #2D624E;
+  --forest-soft: rgba(33, 75, 59, 0.14);
+  --gold: #D99A2B;
+  --gold-deep: #A97214;
+  --gold-light: #E9BA5D;
+  --gold-soft: rgba(217, 154, 43, 0.34);
+  --gold-tint: rgba(217, 154, 43, 0.14);
+  --ink: #1E2823;
+  --muted: #56635C;
+  --danger: #B4362C;
+  --whatsapp: #1E7E4C;
+  --whatsapp-hover: #17663D;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-feature-settings: 'tnum' on, 'lnum' on;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Color Utility Classes */
+.bg-ivory { background-color: var(--ivory); }
+.bg-ivory-deep { background-color: var(--ivory-deep); }
+.bg-ivory-elevated { background-color: var(--ivory-elevated); }
+.bg-surface { background-color: var(--surface); }
+.bg-forest { background-color: var(--forest); }
+.bg-forest-dark { background-color: var(--forest-dark); }
+.bg-forest-light { background-color: var(--forest-light); }
+.bg-gold { background-color: var(--gold); }
+.bg-gold-light { background-color: var(--gold-light); }
+.bg-gold-tint { background-color: var(--gold-tint); }
+.bg-danger { background-color: var(--danger); }
+
+.text-ivory { color: var(--ivory); }
+.text-ivory-soft { color: rgba(247, 241, 230, 0.82); }
+.text-forest { color: var(--forest); }
+.text-forest-dark { color: var(--forest-dark); }
+.text-gold { color: var(--gold); }
+.text-gold-deep { color: var(--gold-deep); }
+.text-gold-light { color: var(--gold-light); }
+.text-ink { color: var(--ink); }
+.text-muted { color: var(--muted); }
+.text-danger { color: var(--danger); }
+
+.border-forest-soft { border-color: var(--forest-soft); }
+.border-gold-soft { border-color: var(--gold-soft); }
+.border-surface { border-color: var(--surface); }
+.border-ivory-subtle { border-color: rgba(247, 241, 230, 0.16); }
+.border-y { border-top-width: 1px; border-bottom-width: 1px; }
+.shadow-xs { box-shadow: 0 2px 10px rgba(22, 53, 41, 0.05); }
+
+.hover\:bg-forest:hover { background-color: var(--forest); }
+.hover\:bg-forest-dark:hover { background-color: var(--forest-dark); }
+.hover\:bg-ivory-deep:hover { background-color: var(--ivory-deep); }
+.hover\:bg-gold-light:hover { background-color: var(--gold-light); }
+.hover\:text-ivory:hover { color: var(--ivory); }
+.hover\:text-forest:hover { color: var(--forest); }
+.hover\:text-danger:hover { color: var(--danger); }
+.hover\:scale-105:hover { transform: scale(1.05); }
+.group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+
+/* Accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.75rem 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: rgba(247, 241, 230, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--forest-soft);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(251, 248, 241, 0.96);
+  box-shadow: 0 8px 28px rgba(22, 53, 41, 0.08);
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.4rem 0;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--gold);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--forest);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--forest);
+  transition: background-color 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+  background-color: var(--ivory-deep);
+}
+
+.min-w-badge {
+  min-width: 1.35rem;
+}
+
+/* Acehnese Geometric Ornament Patterns (Pinto Aceh inspired) */
+.aceh-pattern-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23214B3B' stroke-width='1.1'%3E%3Cpath d='M36 4L68 36L36 68L4 36Z'/%3E%3Cpath d='M36 16L56 36L36 56L16 36Z'/%3E%3Ccircle cx='36' cy='36' r='3.5' fill='%23D99A2B' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+.aceh-pattern-dark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D99A2B' stroke-width='1.1'%3E%3Cpath d='M40 6L74 40L40 74L6 40Z'/%3E%3Cpath d='M40 20L60 40L40 60L20 40Z'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23D99A2B' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Section Eyebrow */
+.section-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* Hero Visuals */
+.hero-image-frame {
+  height: 26rem;
+}
+
+@media (min-width: 640px) {
+  .hero-image-frame {
+    height: 33rem;
+  }
+}
+
+.hero-image-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(22, 53, 41, 0.04) 40%, rgba(22, 53, 41, 0.65) 100%);
+  pointer-events: none;
+}
+
+.glass-card {
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.hero-ornament-badge {
+  position: absolute;
+  top: -1rem;
+  right: -0.75rem;
+}
+
+.story-image-frame {
+  height: 23rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--forest);
+  color: var(--ivory);
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--forest-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(33, 75, 59, 0.24);
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  color: var(--forest-dark);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-gold:hover {
+  background-color: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--forest);
+  border: 1.5px solid var(--forest);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--forest);
+  color: var(--ivory);
+  transform: translateY(-1px);
+}
+
+.btn-whatsapp {
+  background-color: var(--whatsapp);
+  color: #FFFFFF;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--whatsapp-hover);
+  transform: translateY(-2px);
+}
+
+/* Form Controls */
+.form-control {
+  background-color: var(--ivory-elevated);
+  border: 1px solid var(--forest-soft);
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-control:focus {
+  background-color: #FFFFFF;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(33, 75, 59, 0.12);
+}
+
+.newsletter-input {
+  background-color: rgba(247, 241, 230, 0.12);
+  border: 1px solid rgba(247, 241, 230, 0.28);
+  color: var(--ivory);
+}
+
+.newsletter-input::placeholder {
+  color: rgba(247, 241, 230, 0.6);
+}
+
+.footer-link {
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--gold-light);
+}
+
+/* Filter Pills & Flavor Tabs */
+.pill-btn {
+  padding: 0.55rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--forest-soft);
+  background-color: var(--ivory-elevated);
+  color: var(--forest);
+  transition: all 0.2s ease;
+  min-height: 40px;
+}
+
+.pill-btn:hover {
+  border-color: var(--forest);
+  background-color: var(--ivory-deep);
+}
+
+.pill-btn.is-active {
+  background-color: var(--forest);
+  color: var(--ivory);
+  border-color: var(--forest);
+  box-shadow: 0 4px 14px rgba(33, 75, 59, 0.2);
+}
+
+/* Cards & Hover Micro-interactions */
+.product-card,
+.recipe-card,
+.bundle-card,
+.testimonial-card {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.product-card:hover,
+.recipe-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(22, 53, 41, 0.11);
+  border-color: var(--gold-soft);
+}
+
+.bundle-card {
+  background-color: rgba(255, 253, 249, 0.07);
+  border: 1px solid rgba(217, 154, 43, 0.28);
+  backdrop-filter: blur(6px);
+}
+
+.bundle-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  background-color: rgba(255, 253, 249, 0.11);
+}
+
+.card-media {
+  height: 14.5rem;
+  overflow: hidden;
+  background-color: var(--ivory-deep);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.product-card:hover .card-media img,
+.recipe-card:hover .card-media img,
+.bundle-card:hover .card-media img {
+  transform: scale(1.06);
+}
+
+.flavor-media {
+  height: 20rem;
+}
+
+/* Modal & Drawer */
+.modal-backdrop {
+  background-color: rgba(16, 36, 28, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.max-h-modal {
+  max-height: 90vh;
+}
+
+.modal-panel {
+  animation: modalFadeIn 0.22s ease-out;
+}
+
+.cart-drawer {
+  animation: drawerSlideIn 0.25s ease-out;
+}
+
+.shipping-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 0.5rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid var(--forest-soft);
+  background-color: var(--surface);
+  display: block;
+}
+
+.shipping-progress::-webkit-progress-bar {
+  background-color: var(--surface);
+  border-radius: 9999px;
+}
+
+.shipping-progress::-webkit-progress-value {
+  background-color: var(--gold);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.shipping-progress::-moz-progress-bar {
+  background-color: var(--gold);
+  border-radius: 9999px;
+}
+
+/* FAQ Accordion */
+.faq-item {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item.is-open {
+  border-color: var(--gold-soft);
+  box-shadow: 0 10px 24px rgba(33, 75, 59, 0.07);
+}
+
+.faq-chevron {
+  transition: transform 0.25s ease;
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Skeleton Loader */
+.skeleton-box {
+  background: linear-gradient(90deg, var(--ivory-deep) 25%, #F7EFE0 50%, var(--ivory-deep) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite linear;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.reveal-delay-1 {
+  transition-delay: 0.12s;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Toast Notification */
+.toast-item {
+  pointer-events: auto;
+  background-color: var(--forest-dark);
+  color: var(--ivory);
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 14px 32px rgba(16, 36, 28, 0.28);
+  animation: toastIn 0.25s ease-out;
+}
+
+.toast-item.toast-error {
+  border-left-color: #EF6C57;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .product-card:hover, .recipe-card:hover, .bundle-card:hover { transform: none; }
+}
