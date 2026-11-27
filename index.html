@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="SUNTI_DAPU - Dapur Warisan Aceh. Olahan pangan tradisional Aceh premium: asam sunti, keumamah, sambal khas Aceh, bumbu rempah, dan paket oleh-oleh higienis.">
+  <meta name="theme-color" content="#214B3B">
+  <title>SUNTI_DAPU — Dapur Warisan Aceh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-ivory text-ink antialiased overflow-x-hidden">
+  <a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Announcement Bar -->
+  <div class="bg-forest text-ivory text-xs sm:text-sm py-2.5 px-4 text-center border-b border-gold-soft">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-gold" aria-hidden="true"></span>
+      <span>Gratis Ongkir se-Indonesia untuk pembelian minimal <strong>Rp 250.000</strong></span>
+      <span class="hidden sm:inline opacity-50" aria-hidden="true">|</span>
+      <a href="#paket-oleh-oleh" class="underline text-gold-light hover:text-ivory transition font-medium">Lihat Paket Oleh-Oleh</a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header id="site-header" class="site-header sticky top-0 z-40 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4" aria-label="Navigasi Utama">
+      <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+        <span class="brand-emblem w-10 h-10 rounded-xl bg-forest text-gold flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16 3L27 16L16 29L5 16L16 3Z"/>
+            <path d="M16 8.5L22.5 16L16 23.5L9.5 16L16 8.5Z"/>
+            <circle cx="16" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-display font-bold text-lg sm:text-xl tracking-wide text-forest">SUNTI_DAPU</span>
+          <span class="text-xs uppercase tracking-widest text-muted">Dapur Warisan Aceh</span>
+        </span>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink">
+        <li><a href="#kisah-kami" class="nav-link">Kisah Kami</a></li>
+        <li><a href="#katalog" class="nav-link">Katalog</a></li>
+        <li><a href="#paket-oleh-oleh" class="nav-link">Oleh-Oleh</a></li>
+        <li><a href="#jelajah-rasa" class="nav-link">Jelajah Rasa</a></li>
+        <li><a href="#resep" class="nav-link">Resep</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="open-cart-btn" type="button" class="btn-cart relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-forest text-ivory text-sm font-medium shadow-sm hover:bg-forest-dark transition focus:outline-none" aria-label="Buka keranjang belanja" aria-controls="cart-drawer" aria-expanded="false">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h15l-1.5 9h-12L5 3H2"/>
+            <circle cx="9.5" cy="20" r="1.5"/>
+            <circle cx="17.5" cy="20" r="1.5"/>
+          </svg>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="cart-badge" class="cart-badge inline-flex items-center justify-center min-w-badge h-5 px-1.5 rounded-full bg-gold text-forest-dark text-xs font-bold">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-forest-soft text-forest hover:bg-forest hover:text-ivory transition" aria-label="Buka menu navigasi" aria-controls="mobile-menu" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="mobile-menu hidden lg:hidden border-t border-forest-soft bg-ivory-elevated px-4 pt-3 pb-5 shadow-lg">
+      <ul class="flex flex-col gap-1 text-base font-medium">
+        <li><a href="#beranda" class="mobile-nav-link">Beranda</a></li>
+        <li><a href="#kisah-kami" class="mobile-nav-link">Kisah Kami</a></li>
+        <li><a href="#katalog" class="mobile-nav-link">Katalog Produk</a></li>
+        <li><a href="#paket-oleh-oleh" class="mobile-nav-link">Paket Oleh-Oleh</a></li>
+        <li><a href="#jelajah-rasa" class="mobile-nav-link">Jelajah Rasa</a></li>
+        <li><a href="#resep" class="mobile-nav-link">Resep Tradisional</a></li>
+        <li><a href="#pengiriman" class="mobile-nav-link">Info Pengiriman</a></li>
+        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+        <li><a href="#kontak" class="mobile-nav-link">Kontak</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-section relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
+      <div class="aceh-pattern-overlay" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6 reveal">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface border border-gold-soft shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-gold" aria-hidden="true"></span>
+              <span class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-forest">Artisan Kuliner Tanah Rencong</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-forest leading-tight">
+              Cita Rasa Warisan Aceh, <span class="italic text-gold-deep font-semibold">Diramu</span> untuk Meja Masa Kini
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+              Dari penjemuran asam sunti alami hingga keumamah asap dan sambal rempah khas Banda Aceh. Dikemas higienis dan modern untuk melepas rindu kampung halaman atau jadi buah tangan istimewa.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a href="#katalog" class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold text-sm sm:text-base shadow-md">
+                <span>Jelajahi Katalog</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                </svg>
+              </a>
+              <a href="#paket-oleh-oleh" class="btn-outline inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold text-sm sm:text-base">
+                <span>Paket Oleh-Oleh</span>
+              </a>
+            </div>
+
+            <dl class="grid grid-cols-3 gap-4 pt-6 border-t border-forest-soft">
+              <div>
+                <dt class="text-xs sm:text-sm text-muted">Bahan Alami</dt>
+                <dd class="font-display text-2xl sm:text-3xl font-bold text-forest">100%</dd>
+              </div>
+              <div>
+                <dt class="text-xs sm:text-sm text-muted">Pengiriman</dt>
+                <dd class="font-display text-2xl sm:text-3xl font-bold text-forest">38 Prov</dd>
+              </div>
+              <div>
+                <dt class="text-xs sm:text-sm text-muted">Rating Pembeli</dt>
+                <dd class="font-display text-2xl sm:text-3xl font-bold text-forest">4.9/5</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="lg:col-span-6 reveal reveal-delay-1">
+            <div class="relative">
+              <div class="hero-image-frame rounded-3xl overflow-hidden shadow-2xl border-4 border-surface relative">
+                <img
+                  id="hero-main-img"
+                  src="https://images.unsplash.com/photo-1768966741466-95aec5f70d0a?auto=format&fit=crop&w=1400&q=80"
+                  alt="Hidangan khas Nusantara dan rempah pilihan SUNTI_DAPU Dapur Warisan Aceh"
+                  class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  decoding="async">
+                <div class="hero-image-scrim" aria-hidden="true"></div>
+                <div class="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-3">
+                  <div class="glass-card rounded-2xl px-4 py-3 max-w-xs">
+                    <p class="text-xs uppercase tracking-widest text-gold-deep font-semibold">Signature Batch</p>
+                    <p class="font-display font-bold text-forest text-base">Asam Sunti &amp; Keumamah Pidie</p>
+                    <p class="text-xs text-muted mt-0.5">Tanpa pengawet sintetis • Kemasan vakum &amp; jar kaca</p>
+                  </div>
+                  <div class="rounded-2xl bg-forest text-ivory px-4 py-3 shadow-lg">
+                    <p class="text-xs uppercase tracking-wider text-gold-light">Halal &amp; Higienis</p>
+                    <p class="font-display font-semibold text-sm">Siap Kirim Harian</p>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-ornament-badge hidden sm:flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 shadow-xl border border-gold-soft">
+                <span class="w-10 h-10 rounded-full bg-gold-tint text-gold-deep flex items-center justify-center font-display font-bold text-lg" aria-hidden="true">★</span>
+                <div>
+                  <p class="text-xs font-bold text-forest">2.400+ Paket Terkirim</p>
+                  <p class="text-xs text-muted">Dipercaya perantau &amp; pecinta kuliner</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage Divider Band -->
+    <div class="heritage-band bg-forest text-ivory py-5 border-y border-gold-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4 text-center sm:text-left">
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <span class="w-9 h-9 rounded-full bg-forest-light text-gold flex items-center justify-center flex-shrink-0" aria-hidden="true">✦</span>
+          <span class="text-xs sm:text-sm font-medium">Resep Turun-Temurun Banda Aceh</span>
+        </div>
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <span class="w-9 h-9 rounded-full bg-forest-light text-gold flex items-center justify-center flex-shrink-0" aria-hidden="true">✦</span>
+          <span class="text-xs sm:text-sm font-medium">Halal MUI &amp; Standar P-IRT</span>
+        </div>
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <span class="w-9 h-9 rounded-full bg-forest-light text-gold flex items-center justify-center flex-shrink-0" aria-hidden="true">✦</span>
+          <span class="text-xs sm:text-sm font-medium">Segel Vakum Aman Kirim Jauh</span>
+        </div>
+        <div class="flex items-center justify-center sm:justify-start gap-3">
+          <span class="w-9 h-9 rounded-full bg-forest-light text-gold flex items-center justify-center flex-shrink-0" aria-hidden="true">✦</span>
+          <span class="text-xs sm:text-sm font-medium">Pesan Mudah via WhatsApp</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Us / Cerita Warisan -->
+    <section id="kisah-kami" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5 reveal">
+            <div class="relative">
+              <div class="story-image-frame rounded-3xl overflow-hidden shadow-xl border border-forest-soft">
+                <img
+                  id="story-main-img"
+                  src="https://images.unsplash.com/photo-1658218615127-40b7068bbae5?auto=format&fit=crop&w=1200&q=80"
+                  alt="Sajian rempah dan masakan tradisional warisan dapur keluarga Aceh"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async">
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-surface p-4 border border-forest-soft shadow-xs">
+                  <p class="font-display text-2xl font-bold text-forest">10–14 Hari</p>
+                  <p class="text-xs text-muted mt-1">Proses penjemuran alami belimbing wuluh menjadi asam sunti</p>
+                </div>
+                <div class="rounded-2xl bg-forest text-ivory p-4 shadow-xs">
+                  <p class="font-display text-2xl font-bold text-gold-light">UMKM Lokal</p>
+                  <p class="text-xs text-ivory-soft mt-1">Bermitra dengan petani &amp; nelayan pesisir Pidie serta Banda Aceh</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6 reveal reveal-delay-1">
+            <p class="section-eyebrow">Kisah Dapur Kami</p>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-forest leading-tight">
+              Menjaga Api Tradisi dari <span class="italic text-gold-deep">Rumoh Aceh</span> ke Dapur Modern
+            </h2>
+            <p class="text-base text-muted leading-relaxed">
+              <strong>SUNTI_DAPU</strong> lahir dari keinginan sederhana: memastikan rasa autentik masakan rumahan Aceh tetap hidup di tengah gaya hidup serba cepat. Setiap toples asam sunti, suwiran keumamah, dan racikan bumbu kami diolah dalam <em>small batch</em> langsung oleh ibu-ibu pengrajin pangan di Banda Aceh dan Pidie.
+            </p>
+            <p class="text-base text-muted leading-relaxed">
+              Kami memadukan teknik pengawetan tradisional—penjemuran matahari, penggaraman alami, dan pengasapan kayu—dengan pengemasan kedap udara modern berstandar pangan sehingga awet dikirim lintas pulau tanpa kehilangan aroma rempahnya.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <article class="rounded-2xl bg-surface p-5 border border-forest-soft">
+                <h3 class="font-display font-bold text-lg text-forest">Bahan Pilihan</h3>
+                <p class="text-sm text-muted mt-1.5">Belimbing wuluh segar, tongkol laut segar, dan rempah utuh sangrai harian.</p>
+              </article>
+              <article class="rounded-2xl bg-surface p-5 border border-forest-soft">
+                <h3 class="font-display font-bold text-lg text-forest">Tanpa Pengawet</h3>
+                <p class="text-sm text-muted mt-1.5">Keawetan murni dari garam laut, penjemuran alami, dan sterilisasi kemasan.</p>
+              </article>
+              <article class="rounded-2xl bg-surface p-5 border border-forest-soft">
+                <h3 class="font-display font-bold text-lg text-forest">Kemasan Premium</h3>
+                <p class="text-sm text-muted mt-1.5">Elegan untuk hampers keluarga, oleh-oleh kantor, maupun stok dapur perantau.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Produk Interaktif -->
+    <section id="katalog" class="py-16 sm:py-24 bg-ivory-deep border-y border-forest-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="section-eyebrow">Etalase Dapur</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-1">Katalog Produk Khas Aceh</h2>
+            <p class="text-muted mt-2 max-w-2xl">Pilih asam sunti, keumamah, sambal rempah, bumbu siap masak, hingga paket oleh-oleh yang diracik segar setiap pekan.</p>
+          </div>
+          <p id="catalog-count" class="text-sm font-medium text-forest bg-surface px-4 py-2 rounded-full border border-forest-soft self-start md:self-auto" aria-live="polite">Menampilkan produk</p>
+        </div>
+
+        <!-- Search, Filter & Sort Controls -->
+        <div class="rounded-3xl bg-surface p-4 sm:p-6 border border-forest-soft shadow-sm mb-8 space-y-4 reveal">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-6 relative">
+              <label for="search-input" class="sr-only">Cari produk khas Aceh</label>
+              <svg class="w-5 h-5 text-muted absolute left-4 top-1/2 transform -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+              </svg>
+              <input id="search-input" type="search" maxlength="80" placeholder="Cari asam sunti, keumamah, sambal ganja, bumbu kari..." class="form-control w-full pl-12 pr-10 py-3 rounded-2xl text-sm">
+              <button id="clear-search-btn" type="button" class="hidden absolute right-3 top-1/2 transform -translate-y-1/2 w-7 h-7 rounded-full bg-ivory text-muted hover:text-forest items-center justify-center text-sm font-bold" aria-label="Hapus kata pencarian">×</button>
+            </div>
+
+            <div class="md:col-span-3">
+              <label for="spice-filter" class="sr-only">Filter tingkat kepedasan</label>
+              <select id="spice-filter" class="form-control w-full px-4 py-3 rounded-2xl text-sm">
+                <option value="semua">Semua Tingkat Pedas</option>
+                <option value="tidak-pedas">Tidak Pedas / Gurih</option>
+                <option value="sedang">Pedas Sedang</option>
+                <option value="pedas">Pedas Mantap</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-3">
+              <label for="sort-select" class="sr-only">Urutkan produk</label>
+              <select id="sort-select" class="form-control w-full px-4 py-3 rounded-2xl text-sm">
+                <option value="unggulan">Urutkan: Unggulan</option>
+                <option value="terlaris">Urutkan: Paling Laris</option>
+                <option value="harga-asc">Harga: Terendah ke Tertinggi</option>
+                <option value="harga-desc">Harga: Tertinggi ke Terendah</option>
+                <option value="nama-asc">Nama: A – Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="category-pills" class="flex flex-wrap gap-2 pt-1" role="group" aria-label="Filter kategori produk"></div>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <div id="catalog-loading" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">
+          <div class="skeleton-card rounded-3xl p-4 bg-surface border border-forest-soft">
+            <div class="skeleton-box h-56 rounded-2xl mb-4"></div>
+            <div class="skeleton-box h-5 w-2/3 rounded mb-2"></div>
+            <div class="skeleton-box h-4 w-full rounded mb-4"></div>
+            <div class="skeleton-box h-10 w-full rounded-full"></div>
+          </div>
+          <div class="skeleton-card rounded-3xl p-4 bg-surface border border-forest-soft">
+            <div class="skeleton-box h-56 rounded-2xl mb-4"></div>
+            <div class="skeleton-box h-5 w-2/3 rounded mb-2"></div>
+            <div class="skeleton-box h-4 w-full rounded mb-4"></div>
+            <div class="skeleton-box h-10 w-full rounded-full"></div>
+          </div>
+          <div class="skeleton-card rounded-3xl p-4 bg-surface border border-forest-soft">
+            <div class="skeleton-box h-56 rounded-2xl mb-4"></div>
+            <div class="skeleton-box h-5 w-2/3 rounded mb-2"></div>
+            <div class="skeleton-box h-4 w-full rounded mb-4"></div>
+            <div class="skeleton-box h-10 w-full rounded-full"></div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty Search Result State -->
+        <div id="catalog-empty" class="hidden rounded-3xl bg-surface border border-forest-soft p-10 text-center max-w-xl mx-auto">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-ivory-deep text-forest flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-forest">Produk Belum Ditemukan</h3>
+          <p class="text-sm text-muted mt-2">Coba ubah kata kunci pencarian atau pilih kategori lain untuk menjelajahi seluruh koleksi dapur kami.</p>
+          <button id="reset-filter-btn" type="button" class="btn-primary mt-5 px-6 py-3 rounded-full text-sm font-semibold">Reset Semua Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket Bundling Oleh-Oleh Aceh -->
+    <section id="paket-oleh-oleh" class="py-16 sm:py-24 bg-forest text-ivory relative overflow-hidden">
+      <div class="aceh-pattern-dark" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <p class="text-xs uppercase tracking-widest font-semibold text-gold-light">Bingkisan &amp; Bundling Hemat</p>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ivory mt-2">Paket Oleh-Oleh Khas Aceh</h2>
+            <p class="text-ivory-soft mt-3 max-w-2xl">Dikemas dalam boks kraft premium bermotif geometris Pinto Aceh, lengkap dengan kartu ucapan personal. Lebih hemat dibanding beli satuan.</p>
+          </div>
+          <a href="#kontak" class="inline-flex items-center gap-2 text-sm font-semibold text-gold-light hover:text-ivory transition self-start md:self-auto">
+            <span>Butuh Hampers Korporat / Acara? Hubungi Kami</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div id="bundle-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Jelajah Rasa: Bahan Khas Aceh -->
+    <section id="jelajah-rasa" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="section-eyebrow">Ensiklopedia Rempah</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-1">Jelajah Rasa Tanah Rencong</h2>
+          <p class="text-muted mt-3">Kenali karakter bahan warisan yang membentuk identitas kuliner Aceh—dari asam yang lembut hingga gurih ikan kayu yang melegenda.</p>
+        </div>
+
+        <div class="rounded-3xl bg-surface border border-forest-soft shadow-lg overflow-hidden reveal">
+          <div id="flavor-tabs" class="flex flex-wrap border-b border-forest-soft bg-ivory-deep p-2 sm:p-3 gap-2" role="tablist" aria-label="Pilih bahan khas Aceh"></div>
+          <div id="flavor-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 items-center" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rekomendasi Resep Tradisional -->
+    <section id="resep" class="py-16 sm:py-24 bg-ivory-deep border-y border-forest-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <p class="section-eyebrow">Inspirasi Masak</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-1">Resep Tradisional Praktis di Rumah</h2>
+            <p class="text-muted mt-2 max-w-2xl">Hadirkan aroma masakan rumahan Aceh dalam 25–45 menit dengan bahan siap pakai dari SUNTI_DAPU.</p>
+          </div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-gold-deep">Klik resep untuk langkah lengkap</span>
+        </div>
+
+        <div id="recipe-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Testimoni Pelanggan -->
+    <section id="testimoni" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="section-eyebrow">Cerita Pelanggan</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-1">Rindu Kampung yang Terobati</h2>
+          <p class="text-muted mt-3">Ulasan nyata dari perantau Aceh, wisatawan, dan pecinta kuliner Nusantara di berbagai kota.</p>
+        </div>
+
+        <div id="testimonial-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Informasi Pengiriman & Garansi -->
+    <section id="pengiriman" class="py-16 sm:py-20 bg-ivory-deep border-y border-forest-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="section-eyebrow">Pengemasan &amp; Ekspedisi</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-1">Aman Sampai di Meja Makan Anda</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <article class="rounded-3xl bg-surface p-6 border border-forest-soft shadow-xs">
+            <span class="w-12 h-12 rounded-2xl bg-forest text-gold flex items-center justify-center font-display font-bold text-xl mb-4" aria-hidden="true">01</span>
+            <h3 class="font-display text-xl font-bold text-forest">Vakum &amp; Segel Induksi</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Produk kering divakum ganda; sambal dan bumbu disegel induksi dalam jar kaca tebal serta dilapisi bubble wrap.</p>
+          </article>
+          <article class="rounded-3xl bg-surface p-6 border border-forest-soft shadow-xs">
+            <span class="w-12 h-12 rounded-2xl bg-forest text-gold flex items-center justify-center font-display font-bold text-xl mb-4" aria-hidden="true">02</span>
+            <h3 class="font-display text-xl font-bold text-forest">Kirim Seluruh Indonesia</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Pengiriman harian dari Banda Aceh via JNE, J&amp;T, SiCepat, dan Pos Indonesia (estimasi 2–5 hari kerja ke Jawa &amp; luar pulau).</p>
+          </article>
+          <article class="rounded-3xl bg-surface p-6 border border-forest-soft shadow-xs">
+            <span class="w-12 h-12 rounded-2xl bg-forest text-gold flex items-center justify-center font-display font-bold text-xl mb-4" aria-hidden="true">03</span>
+            <h3 class="font-display text-xl font-bold text-forest">Daya Tahan Terjaga</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Asam sunti tahan hingga 12 bulan, keumamah vakum 3–6 bulan, dan sambal/bumbu 1–3 bulan di suhu sejuk atau kulkas.</p>
+          </article>
+          <article class="rounded-3xl bg-surface p-6 border border-forest-soft shadow-xs">
+            <span class="w-12 h-12 rounded-2xl bg-forest text-gold flex items-center justify-center font-display font-bold text-xl mb-4" aria-hidden="true">04</span>
+            <h3 class="font-display text-xl font-bold text-forest">Garansi Ganti Baru</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">Jika segel bocor atau toples pecah saat diterima (dengan video unboxing), kami kirim pengganti tanpa biaya tambahan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Interaktif -->
+    <section id="faq" class="py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <p class="section-eyebrow">Pertanyaan Umum</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest mt-1">Hal yang Sering Ditanyakan</h2>
+          <p class="text-muted mt-2">Informasi lengkap seputar bahan, cara penyimpanan, pengiriman, dan pemesanan hampers.</p>
+        </div>
+        <div id="faq-list" class="space-y-3 reveal"></div>
+      </div>
+    </section>
+
+    <!-- Kontak & Konsultasi Pesanan -->
+    <section id="kontak" class="py-16 sm:py-24 bg-ivory-deep border-t border-forest-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <p class="section-eyebrow">Hubungi Dapur Kami</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest leading-tight">Siap Membantu Pesanan &amp; Hampers Anda</h2>
+            <p class="text-muted leading-relaxed">
+              Ingin konsultasi paket oleh-oleh untuk keluarga, pesanan reseller, atau bingkisan acara? Tim SUNTI_DAPU siap merespons ramah setiap hari.
+            </p>
+
+            <div class="space-y-4">
+              <div class="rounded-2xl bg-surface p-5 border border-forest-soft flex items-start gap-4">
+                <span class="w-10 h-10 rounded-xl bg-forest text-gold flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-semibold text-forest">Dapur Produksi &amp; Galeri</h3>
+                  <p class="text-sm text-muted mt-0.5">Jl. Teuku Umar No. 48, Setui, Banda Aceh 23243, Aceh</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-surface p-5 border border-forest-soft flex items-start gap-4">
+                <span class="w-10 h-10 rounded-xl bg-forest text-gold flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path stroke-linecap="round" d="M12 7v5l3 2"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-semibold text-forest">Jam Layanan &amp; Pengiriman</h3>
+                  <p class="text-sm text-muted mt-0.5">Senin – Sabtu, 08.30 – 17.30 WIB (Pengiriman hari yang sama sebelum pukul 15.00 WIB)</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-surface p-5 border border-forest-soft flex items-start gap-4">
+                <span class="w-10 h-10 rounded-xl bg-forest text-gold flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3V5zm0 2l9 6 9-6"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-semibold text-forest">Kontak Langsung</h3>
+                  <p class="text-sm text-muted mt-0.5">WhatsApp: +62 812-6900-4821</p>
+                  <p class="text-sm text-muted">Email: halo@suntidapu.id</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal reveal-delay-1">
+            <form id="contact-form" class="rounded-3xl bg-surface p-6 sm:p-8 border border-forest-soft shadow-md space-y-5" novalidate>
+              <div>
+                <h3 class="font-display text-2xl font-bold text-forest">Kirim Pesan atau Permintaan Hampers</h3>
+                <p class="text-sm text-muted mt-1">Isi formulir di bawah ini untuk langsung terhubung ke WhatsApp layanan pelanggan kami.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-sm font-medium text-forest mb-1.5">Nama Lengkap</label>
+                  <input id="contact-name" name="name" type="text" maxlength="80" required placeholder="Contoh: Cut Nadia" class="form-control w-full px-4 py-3 rounded-xl text-sm">
+                </div>
+                <div>
+                  <label for="contact-topic" class="block text-sm font-medium text-forest mb-1.5">Keperluan</label>
+                  <select id="contact-topic" name="topic" class="form-control w-full px-4 py-3 rounded-xl text-sm">
+                    <option value="Tanya Produk & Stok">Tanya Produk &amp; Stok</option>
+                    <option value="Pemesanan Hampers / Korporat">Pemesanan Hampers / Korporat</option>
+                    <option value="Kemitraan Reseller">Kemitraan Reseller</option>
+                    <option value="Bantuan Pengiriman">Bantuan Pengiriman</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-city" class="block text-sm font-medium text-forest mb-1.5">Kota Tujuan Pengiriman</label>
+                <input id="contact-city" name="city" type="text" maxlength="80" required placeholder="Contoh: Jakarta Selatan" class="form-control w-full px-4 py-3 rounded-xl text-sm">
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-sm font-medium text-forest mb-1.5">Pesan Anda</label>
+                <textarea id="contact-message" name="message" rows="4" maxlength="400" required placeholder="Ceritakan produk yang dicari atau jumlah paket oleh-oleh yang dibutuhkan..." class="form-control w-full px-4 py-3 rounded-xl text-sm"></textarea>
+              </div>
+
+              <p id="contact-error" class="hidden text-sm text-danger font-medium" role="alert"></p>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <p class="text-xs text-muted">Data Anda aman dan tidak disimpan di server pihak ketiga.</p>
+                <button type="submit" class="btn-primary px-7 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2">
+                  <span>Kirim via WhatsApp</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest-dark text-ivory pt-16 pb-8 border-t border-gold-soft">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-ivory-subtle">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-forest text-gold flex items-center justify-center border border-gold-soft" aria-hidden="true">
+              <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M16 3L27 16L16 29L5 16L16 3Z"/>
+                <circle cx="16" cy="16" r="2.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div>
+              <p class="font-display font-bold text-xl tracking-wide text-ivory">SUNTI_DAPU</p>
+              <p class="text-xs uppercase tracking-widest text-gold-light">Dapur Warisan Aceh</p>
+            </div>
+          </div>
+          <p class="text-sm text-ivory-soft leading-relaxed">
+            Menghadirkan kembali cita rasa dapur warisan Aceh dalam kemasan modern yang higienis, elegan, dan siap dinikmati di seluruh Nusantara.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h3 class="font-display font-semibold text-base text-gold-light mb-4">Navigasi</h3>
+          <ul class="space-y-2.5 text-sm text-ivory-soft">
+            <li><a href="#beranda" class="footer-link">Beranda</a></li>
+            <li><a href="#kisah-kami" class="footer-link">Kisah Kami</a></li>
+            <li><a href="#katalog" class="footer-link">Katalog Produk</a></li>
+            <li><a href="#paket-oleh-oleh" class="footer-link">Paket Oleh-Oleh</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-display font-semibold text-base text-gold-light mb-4">Eksplorasi &amp; Bantuan</h3>
+          <ul class="space-y-2.5 text-sm text-ivory-soft">
+            <li><a href="#jelajah-rasa" class="footer-link">Jelajah Rasa Aceh</a></li>
+            <li><a href="#resep" class="footer-link">Resep Tradisional</a></li>
+            <li><a href="#pengiriman" class="footer-link">Info Pengiriman</a></li>
+            <li><a href="#faq" class="footer-link">FAQ Pelanggan</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-4">
+          <h3 class="font-display font-semibold text-base text-gold-light">Kabar Panen &amp; Promo</h3>
+          <p class="text-sm text-ivory-soft">Dapatkan info batch segar asam sunti dan promo paket hari raya.</p>
+          <form id="newsletter-form" class="flex gap-2" novalidate>
+            <label for="newsletter-email" class="sr-only">Alamat email</label>
+            <input id="newsletter-email" type="email" maxlength="100" required placeholder="nama@email.com" class="newsletter-input flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-sm">
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-gold text-forest-dark font-semibold text-sm hover:bg-gold-light transition flex-shrink-0">Daftar</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-soft">
+        <p>&copy; <span id="current-year">2026</span> SUNTI_DAPU — Dapur Warisan Aceh. Hak cipta dilindungi.</p>
+        <p>Dibuat dengan kebanggaan kuliner Nusantara • Banda Aceh, Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="modal-panel bg-surface rounded-3xl max-w-3xl w-full max-h-modal overflow-y-auto shadow-2xl border border-forest-soft relative">
+      <button id="close-product-modal" type="button" class="modal-close-btn absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-ivory text-forest hover:bg-forest hover:text-ivory transition flex items-center justify-center shadow-sm" aria-label="Tutup detail produk">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+      <div id="product-modal-body" class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- Recipe Detail Modal -->
+  <div id="recipe-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-recipe-title">
+    <div class="modal-panel bg-surface rounded-3xl max-w-2xl w-full max-h-modal overflow-y-auto shadow-2xl border border-forest-soft relative p-6 sm:p-8">
+      <button id="close-recipe-modal" type="button" class="modal-close-btn absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-ivory text-forest hover:bg-forest hover:text-ivory transition flex items-center justify-center shadow-sm" aria-label="Tutup detail resep">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+      <div id="recipe-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="modal-backdrop hidden fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <aside id="cart-drawer" class="cart-drawer bg-ivory w-full max-w-md h-full flex flex-col shadow-2xl border-l border-forest-soft">
+      <div class="p-5 border-b border-forest-soft bg-surface flex items-center justify-between gap-3">
+        <div>
+          <h2 id="cart-drawer-title" class="font-display text-2xl font-bold text-forest">Keranjang Belanja</h2>
+          <p id="cart-item-summary" class="text-xs text-muted mt-0.5">0 item dipilih</p>
+        </div>
+        <button id="close-cart-btn" type="button" class="w-10 h-10 rounded-full bg-ivory-deep text-forest hover:bg-forest hover:text-ivory transition flex items-center justify-center" aria-label="Tutup keranjang">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div id="shipping-bar-wrap" class="px-5 py-3 bg-ivory-deep border-b border-forest-soft">
+        <p id="shipping-bar-text" class="text-xs font-medium text-forest"></p>
+        <progress id="shipping-bar-fill" class="shipping-progress w-full mt-2" max="100" value="0" aria-label="Progres menuju gratis ongkir"></progress>
+      </div>
+
+      <!-- Cart Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-4">
+        <div id="cart-empty-state" class="text-center py-12 px-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-surface border border-forest-soft text-forest flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h15l-1.5 9h-12L5 3H2"/>
+              <circle cx="9.5" cy="20" r="1.5"/>
+              <circle cx="17.5" cy="20" r="1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-forest">Keranjang Masih Kosong</h3>
+          <p class="text-sm text-muted mt-1.5">Yuk pilih asam sunti, keumamah, atau paket oleh-oleh favorit Anda dari katalog.</p>
+          <button id="cart-browse-btn" type="button" class="btn-primary mt-5 px-6 py-3 rounded-full text-sm font-semibold">Lihat Katalog Produk</button>
+        </div>
+
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <!-- Inline Clear Cart Confirmation -->
+        <div id="clear-cart-confirm" class="hidden rounded-2xl bg-surface border border-gold-soft p-4 space-y-3">
+          <p class="text-sm font-medium text-forest">Kosongkan semua produk di keranjang Anda?</p>
+          <div class="flex gap-2">
+            <button id="confirm-clear-yes" type="button" class="px-4 py-2 rounded-full bg-danger text-white text-xs font-semibold">Ya, Kosongkan</button>
+            <button id="confirm-clear-no" type="button" class="px-4 py-2 rounded-full bg-ivory-deep text-forest text-xs font-semibold">Batal</button>
+          </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="checkout-form" class="hidden rounded-2xl bg-surface p-4 border border-forest-soft space-y-3" novalidate>
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base text-forest">Data Pengiriman WhatsApp</h3>
+            <button id="clear-cart-trigger" type="button" class="text-xs text-danger hover:underline font-medium">Kosongkan</button>
+          </div>
+          <div>
+            <label for="buyer-name" class="block text-xs font-medium text-forest mb-1">Nama Pemesan</label>
+            <input id="buyer-name" type="text" maxlength="80" required placeholder="Nama lengkap Anda" class="form-control w-full px-3.5 py-2.5 rounded-xl text-sm">
+          </div>
+          <div>
+            <label for="buyer-address" class="block text-xs font-medium text-forest mb-1">Kota &amp; Alamat Pengiriman</label>
+            <textarea id="buyer-address" rows="2" maxlength="220" required placeholder="Contoh: Jl. Kemang Raya No. 12, Jakarta Selatan" class="form-control w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+          </div>
+          <div>
+            <label for="buyer-notes" class="block text-xs font-medium text-forest mb-1">Catatan (Opsional)</label>
+            <input id="buyer-notes" type="text" maxlength="160" placeholder="Contoh: Tambah kartu ucapan ulang tahun" class="form-control w-full px-3.5 py-2.5 rounded-xl text-sm">
+          </div>
+          <p id="checkout-error" class="hidden text-xs text-danger font-medium" role="alert"></p>
+        </form>
+      </div>
+
+      <!-- Cart Footer -->
+      <div id="cart-footer" class="hidden p-5 border-t border-forest-soft bg-surface space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted">Subtotal Produk</span>
+          <span id="cart-subtotal" class="font-display text-xl font-bold text-forest">Rp 0</span>
+        </div>
+        <p class="text-xs text-muted">Ongkos kirim dihitung final oleh admin saat konfirmasi alamat di WhatsApp.</p>
+        <button id="whatsapp-checkout-btn" type="button" class="btn-whatsapp w-full py-3.5 px-5 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-md">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.86 9.86 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>Checkout via WhatsApp</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating Action Buttons -->
+  <div class="floating-actions fixed bottom-5 right-5 z-30 flex flex-col items-end gap-3">
+    <button id="scroll-top-btn" type="button" class="hidden w-11 h-11 rounded-full bg-surface text-forest border border-forest-soft shadow-lg hover:bg-forest hover:text-ivory transition items-center justify-center" aria-label="Kembali ke atas">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6l6-6 6 6"/>
+      </svg>
+    </button>
+
+    <a id="floating-wa-btn" href="https://wa.me/6281269004821?text=Halo%20SUNTI_DAPU%2C%20saya%20ingin%20bertanya%20tentang%20produk%20kuliner%20khas%20Aceh." target="_blank" rel="noopener noreferrer" class="btn-whatsapp inline-flex items-center gap-2.5 pl-4 pr-5 py-3 rounded-full shadow-xl font-semibold text-sm" aria-label="Chat WhatsApp SUNTI_DAPU">
+      <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.86 9.86 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+      <span class="hidden sm:inline">Chat Dapur</span>
+    </a>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
